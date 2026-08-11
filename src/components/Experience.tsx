@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function Experience() {
   return (
-    <section id="experience" className="section-pad scroll-mt-20">
+    <section id="experience" className="section-band section-pad scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <p className="section-label">Experience</p>
@@ -23,16 +23,16 @@ export function Experience() {
                       {job.company}
                     </p>
                   </div>
-                  <p className="shrink-0 text-xs font-medium tracking-wide text-[var(--muted)] tabular-nums uppercase">
+                  <p className="shrink-0 text-xs font-medium tracking-wide text-[var(--accent)] tabular-nums uppercase">
                     {job.dates}
                   </p>
                 </div>
 
                 {job.metrics.length > 0 && (
-                  <div className="mt-6 grid grid-cols-1 gap-6 border-b border-[var(--line)] pb-6 sm:grid-cols-3 sm:gap-8">
+                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                     {job.metrics.map((metric) => (
-                      <div key={metric.label}>
-                        <p className="font-[family-name:var(--font-display)] text-3xl tracking-tight text-[var(--accent)] sm:text-[2.5rem]">
+                      <div key={metric.label} className="metric-tile">
+                        <p className="metric-value font-[family-name:var(--font-display)] text-3xl tracking-tight sm:text-[2.4rem]">
                           {metric.value}
                         </p>
                         <p className="mt-1 text-xs font-medium tracking-wide text-[var(--muted)] uppercase">
@@ -47,7 +47,7 @@ export function Experience() {
                   {job.highlights.map((item) => (
                     <li
                       key={item}
-                      className="relative max-w-3xl pl-4 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] before:absolute before:left-0 before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-[var(--accent)]"
+                      className="relative max-w-3xl pl-4 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] before:absolute before:left-0 before:top-[0.65em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-[var(--accent)]"
                     >
                       {item}
                     </li>

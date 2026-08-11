@@ -25,7 +25,7 @@ export function Education() {
                     </p>
                   )}
                 </div>
-                <p className="text-xs font-medium tracking-wide text-[var(--muted)] tabular-nums uppercase">
+                <p className="text-xs font-medium tracking-wide text-[var(--accent)] tabular-nums uppercase">
                   {edu.date}
                 </p>
               </article>
@@ -38,17 +38,33 @@ export function Education() {
           <h2 className="section-title">Beyond the role.</h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-10">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-5">
           {profile.leadership.map((item, index) => (
             <Reveal key={item.title} delay={index * 90}>
-              <article className="border-t border-[var(--line)] pt-5">
+              <article
+                className={`rounded-lg border p-5 ${
+                  index === 0
+                    ? "border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--accent-soft)]"
+                    : index === 1
+                      ? "border-[color-mix(in_oklab,var(--warm)_22%,transparent)] bg-[var(--warm-soft)]"
+                      : "border-[color-mix(in_oklab,var(--mint)_22%,transparent)] bg-[var(--mint-soft)]"
+                }`}
+              >
                 <h3 className="text-base font-semibold tracking-tight text-[var(--ink)] sm:text-lg">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs font-semibold tracking-wide text-[var(--accent)] uppercase">
+                <p
+                  className={`mt-1 text-xs font-semibold tracking-wide uppercase ${
+                    index === 0
+                      ? "text-[var(--accent-deep)]"
+                      : index === 1
+                        ? "text-[var(--warm)]"
+                        : "text-[var(--mint)]"
+                  }`}
+                >
                   {item.org}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">
                   {item.description}
                 </p>
               </article>

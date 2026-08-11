@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #e8edf1;
-  --bg-elevated: #f5f7f9;
-  --ink: #12161c;
-  --ink-soft: #2a323c;
-  --muted: #66717d;
-  --line: color-mix(in oklab, #12161c 14%, transparent);
-  --accent: #2f4f6b;
-  --accent-soft: color-mix(in oklab, #2f4f6b 12%, transparent);
+  --bg: #ffffff;
+  --bg-soft: #f4f8fc;
+  --bg-tint: #eef6ff;
+  --ink: #152033;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --line: color-mix(in oklab, #152033 10%, transparent);
+  --accent: #1d6fd8;
+  --accent-deep: #1557ad;
+  --accent-soft: color-mix(in oklab, #1d6fd8 12%, white);
+  --warm: #e07a3d;
+  --warm-soft: color-mix(in oklab, #e07a3d 12%, white);
+  --mint: #2a9d8f;
+  --mint-soft: color-mix(in oklab, #2a9d8f 12%, white);
 }
 
 @theme inline {
@@ -35,6 +41,10 @@ body {
 
 .section-pad {
   padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.section-band {
+  background: var(--bg-soft);
 }
 
 .section-label {
@@ -73,19 +83,21 @@ body {
   justify-content: center;
   min-height: 2.85rem;
   padding-inline: 1.25rem;
-  border-radius: 0.15rem;
-  background: var(--ink);
-  color: var(--bg-elevated);
+  border-radius: 0.25rem;
+  background: var(--accent);
+  color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   transition:
     background-color 200ms ease,
-    transform 200ms ease;
+    transform 200ms ease,
+    box-shadow 200ms ease;
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--accent-deep);
 }
 
 .btn-primary:active {
@@ -98,7 +110,7 @@ body {
   justify-content: center;
   min-height: 2.85rem;
   padding-inline: 0.35rem;
-  color: var(--ink-soft);
+  color: var(--accent-deep);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: underline;
@@ -108,7 +120,7 @@ body {
 }
 
 .btn-ghost:hover {
-  color: var(--accent);
+  color: var(--warm);
 }
 
 .nav-link {
@@ -130,7 +142,7 @@ body {
 }
 
 .nav-link:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .nav-link:hover::after {
@@ -142,36 +154,127 @@ body {
   inset: 0;
   background:
     radial-gradient(
-      65% 50% at 8% 0%,
-      color-mix(in oklab, #7a93a8 28%, transparent),
-      transparent 68%
+      70% 55% at 0% 0%,
+      color-mix(in oklab, #5ba3f0 34%, transparent),
+      transparent 70%
     ),
     radial-gradient(
-      50% 40% at 92% 8%,
-      color-mix(in oklab, #9aabba 20%, transparent),
-      transparent 62%
+      55% 45% at 100% 5%,
+      color-mix(in oklab, #f0a070 28%, transparent),
+      transparent 65%
     ),
-    linear-gradient(165deg, #d8e1e8 0%, var(--bg) 48%, #e4e9ed 100%);
+    radial-gradient(
+      45% 40% at 70% 80%,
+      color-mix(in oklab, #5ec4b4 18%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #f7fbff 0%, #ffffff 55%, #ffffff 100%);
   animation: atmosphere-drift 14s ease-in-out infinite alternate;
 }
 
 .hero-grid {
   position: absolute;
   inset: 0;
-  opacity: 0.4;
+  opacity: 0.45;
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--ink) 8%, transparent) 1px,
+      color-mix(in oklab, var(--accent) 14%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--ink) 8%, transparent) 1px,
+      color-mix(in oklab, var(--accent) 14%, transparent) 1px,
       transparent 1px
     );
   background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, black 20%, transparent 88%);
+  mask-image: linear-gradient(to bottom, black 15%, transparent 90%);
+}
+
+.metric-tile {
+  padding: 1rem 1.1rem;
+  border-radius: 0.4rem;
+  background: var(--bg);
+  border: 1px solid color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.metric-tile:nth-child(1) {
+  background: var(--accent-soft);
+  border-color: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+.metric-tile:nth-child(2) {
+  background: var(--warm-soft);
+  border-color: color-mix(in oklab, var(--warm) 22%, transparent);
+}
+
+.metric-tile:nth-child(2) .metric-value {
+  color: var(--warm);
+}
+
+.metric-tile:nth-child(3) {
+  background: var(--mint-soft);
+  border-color: color-mix(in oklab, var(--mint) 22%, transparent);
+}
+
+.metric-tile:nth-child(3) .metric-value {
+  color: var(--mint);
+}
+
+.metric-value {
+  color: var(--accent);
+}
+
+.focus-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg-tint);
+  color: var(--accent-deep);
+  border: 1px solid color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+.focus-chip:nth-child(2) {
+  background: var(--warm-soft);
+  color: #b85a22;
+  border-color: color-mix(in oklab, var(--warm) 22%, transparent);
+}
+
+.focus-chip:nth-child(3) {
+  background: var(--mint-soft);
+  color: #1f7a6e;
+  border-color: color-mix(in oklab, var(--mint) 22%, transparent);
+}
+
+.contact-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
+  background:
+    radial-gradient(
+      80% 70% at 100% 0%,
+      color-mix(in oklab, #5ba3f0 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      60% 50% at 0% 100%,
+      color-mix(in oklab, #f0a070 16%, transparent),
+      transparent 55%
+    ),
+    var(--bg-soft);
+  padding: 1.75rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .contact-panel {
+    padding: 2.25rem 2rem;
+  }
 }
 
 .reveal {

@@ -58,7 +58,7 @@ export function Nav() {
 
         <a
           href={`mailto:${profile.email}`}
-          className="hidden text-sm font-medium text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:underline md:inline"
+          className="hidden rounded-sm bg-[var(--accent)] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-deep)] md:inline"
         >
           Email
         </a>

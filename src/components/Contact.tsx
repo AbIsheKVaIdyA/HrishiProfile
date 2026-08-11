@@ -6,7 +6,7 @@ export function Contact() {
     <section id="contact" className="section-pad scroll-mt-20 pb-8">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
-          <div className="border-t border-[var(--line)] pt-12 sm:pt-16">
+          <div className="contact-panel">
             <p className="section-label">Contact</p>
             <h2 className="section-title max-w-2xl">
               Open to supply chain, planning, and operations roles.
@@ -16,9 +16,9 @@ export function Contact() {
               talk about manufacturing, automotive, and operations planning.
             </p>
 
-            <div className="mt-10 flex flex-col gap-8 border-t border-[var(--line)] pt-8 sm:mt-12 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-8 flex flex-col gap-8 border-t border-[var(--line)] pt-7 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-2">
-                <p className="text-[0.65rem] font-semibold tracking-[0.18em] text-[var(--muted)] uppercase">
+                <p className="text-[0.65rem] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
                   Reach me
                 </p>
                 <a
@@ -37,7 +37,7 @@ export function Contact() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+                  className="inline-block text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
                 >
                   LinkedIn profile
                 </a>
@@ -50,7 +50,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <footer className="mt-16 flex flex-col gap-3 border-t border-[var(--line)] py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-12 flex flex-col gap-3 border-t border-[var(--line)] py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {profile.shortName}
           </p>

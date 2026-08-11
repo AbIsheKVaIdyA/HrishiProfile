@@ -15,9 +15,13 @@ export function About() {
               <p className="max-w-xl text-base leading-relaxed text-[var(--ink-soft)] sm:text-[1.05rem]">
                 {profile.summary}
               </p>
-              <p className="mt-4 text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
-                Focus · {profile.focus.join(" · ")}
-              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {profile.focus.map((item) => (
+                  <span key={item} className="focus-chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
