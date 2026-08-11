@@ -2,19 +2,19 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f4f8fc;
-  --bg-tint: #eef6ff;
+  --bg-soft: #eef6ff;
+  --bg-tint: #e3f0ff;
   --ink: #152033;
   --ink-soft: #334155;
   --muted: #64748b;
   --line: color-mix(in oklab, #152033 10%, transparent);
-  --accent: #1d6fd8;
-  --accent-deep: #1557ad;
-  --accent-soft: color-mix(in oklab, #1d6fd8 12%, white);
-  --warm: #e07a3d;
-  --warm-soft: color-mix(in oklab, #e07a3d 12%, white);
-  --mint: #2a9d8f;
-  --mint-soft: color-mix(in oklab, #2a9d8f 12%, white);
+  --accent: #2b7fff;
+  --accent-deep: #1a63e0;
+  --accent-soft: color-mix(in oklab, #2b7fff 16%, white);
+  --warm: #f07a35;
+  --warm-soft: color-mix(in oklab, #f07a35 16%, white);
+  --mint: #24a996;
+  --mint-soft: color-mix(in oklab, #24a996 16%, white);
 }
 
 @theme inline {
@@ -82,22 +82,27 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 2.85rem;
-  padding-inline: 1.25rem;
-  border-radius: 0.25rem;
-  background: var(--accent);
+  padding-inline: 1.35rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(180deg, #4b91ff 0%, var(--accent) 55%, var(--accent-deep) 100%);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   transition:
-    background-color 200ms ease,
+    filter 200ms ease,
     transform 200ms ease,
     box-shadow 200ms ease;
-  box-shadow: 0 8px 20px color-mix(in oklab, var(--accent) 22%, transparent);
+  box-shadow:
+    0 10px 24px color-mix(in oklab, var(--accent) 34%, transparent),
+    0 1px 0 color-mix(in oklab, white 35%, transparent) inset;
 }
 
 .btn-primary:hover {
-  background: var(--accent-deep);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 28px color-mix(in oklab, var(--accent) 42%, transparent),
+    0 1px 0 color-mix(in oklab, white 40%, transparent) inset;
 }
 
 .btn-primary:active {
@@ -154,37 +159,37 @@ body {
   inset: 0;
   background:
     radial-gradient(
-      70% 55% at 0% 0%,
-      color-mix(in oklab, #5ba3f0 34%, transparent),
-      transparent 70%
+      75% 60% at 0% 0%,
+      color-mix(in oklab, #4d9dff 48%, transparent),
+      transparent 72%
     ),
     radial-gradient(
-      55% 45% at 100% 5%,
-      color-mix(in oklab, #f0a070 28%, transparent),
-      transparent 65%
+      60% 50% at 100% 0%,
+      color-mix(in oklab, #ff9a5c 40%, transparent),
+      transparent 68%
     ),
     radial-gradient(
-      45% 40% at 70% 80%,
-      color-mix(in oklab, #5ec4b4 18%, transparent),
-      transparent 70%
+      50% 45% at 65% 85%,
+      color-mix(in oklab, #3dccb4 28%, transparent),
+      transparent 72%
     ),
-    linear-gradient(180deg, #f7fbff 0%, #ffffff 55%, #ffffff 100%);
+    linear-gradient(180deg, #eef7ff 0%, #ffffff 52%, #ffffff 100%);
   animation: atmosphere-drift 14s ease-in-out infinite alternate;
 }
 
 .hero-grid {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
+  opacity: 0.5;
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--accent) 14%, transparent) 1px,
+      color-mix(in oklab, var(--accent) 18%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--accent) 14%, transparent) 1px,
+      color-mix(in oklab, var(--accent) 18%, transparent) 1px,
       transparent 1px
     );
   background-size: 56px 56px;
@@ -255,17 +260,17 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
   background:
     radial-gradient(
       80% 70% at 100% 0%,
-      color-mix(in oklab, #5ba3f0 22%, transparent),
-      transparent 60%
+      color-mix(in oklab, #4d9dff 32%, transparent),
+      transparent 62%
     ),
     radial-gradient(
       60% 50% at 0% 100%,
-      color-mix(in oklab, #f0a070 16%, transparent),
-      transparent 55%
+      color-mix(in oklab, #ff9a5c 24%, transparent),
+      transparent 58%
     ),
     var(--bg-soft);
   padding: 1.75rem 1.5rem;
